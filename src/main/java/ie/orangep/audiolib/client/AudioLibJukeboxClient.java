@@ -7,7 +7,7 @@ import ie.orangep.audiolib.mixin.client.SoundManagerSoundsAccessor;
 import ie.orangep.audiolib.network.AudioLibJukeboxNetworking;
 import net.fabricmc.fabric.api.client.networking.v1.ClientPlayNetworking;
 import net.minecraft.client.MinecraftClient;
-import net.minecraft.text.LiteralText;
+import net.minecraft.text.Text;
 import net.minecraft.util.Identifier;
 import net.minecraft.util.math.BlockPos;
 
@@ -18,16 +18,16 @@ public final class AudioLibJukeboxClient {
     }
 
     public static void register() {
-        ClientPlayNetworking.registerGlobalReceiver(AudioLibJukeboxNetworking.PLAY_PACKET, (client, handler, buffer, responseSender) -> {
-            BlockPos pos = buffer.readBlockPos();
-            Identifier trackId = buffer.readIdentifier();
-            String fileName = buffer.readString(32767);
-            String displayName = buffer.readString(32767);
-            client.execute(() -> play(client, pos, trackId, fileName, displayName));
+        ClientPlayNetworking.registerGlobalReceiver(AudioLibJukeboxNetworking.PLAY_PAYLOAD, (payload, context) -> {
+            BlockPos pos = payload.pos();
+            Identifier trackId = payload.trackId();
+            String fileName = payload.fileName();
+            String displayName = payload.displayName();
+            context.client().execute(() -> play(context.client(), pos, trackId, fileName, displayName));
         });
-        ClientPlayNetworking.registerGlobalReceiver(AudioLibJukeboxNetworking.STOP_PACKET, (client, handler, buffer, responseSender) -> {
-            BlockPos pos = buffer.readBlockPos();
-            client.execute(() -> stop(client, pos));
+        ClientPlayNetworking.registerGlobalReceiver(AudioLibJukeboxNetworking.STOP_PAYLOAD, (payload, context) -> {
+            BlockPos pos = payload.pos();
+            context.client().execute(() -> stop(context.client(), pos));
         });
     }
 
@@ -39,7 +39,7 @@ public final class AudioLibJukeboxClient {
         }
         if (entry != null && client.worldRenderer != null) {
             ExternalAudioSoundRegistrar.add(((SoundManagerSoundsAccessor) client.getSoundManager()).audiolib$getSounds(), entry);
-            client.inGameHud.setRecordPlayingOverlay(new LiteralText(displayName));
+            client.inGameHud.setRecordPlayingOverlay(Text.literal(displayName));
             client.worldRenderer.playSong(entry.soundEvent(), pos);
         }
     }

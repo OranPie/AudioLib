@@ -126,7 +126,7 @@ public final class ExternalAudioLibrary {
             Identifier soundEventId = new Identifier(NAMESPACE, "audio." + index + "." + slug);
             Identifier soundNameId = new Identifier(NAMESPACE, index + "/" + slug + "." + extension(file));
             Identifier trackId = new Identifier(NAMESPACE, sanitize(fileName) + "_" + shortHash(fileName));
-            SoundEvent soundEvent = new SoundEvent(soundEventId);
+            SoundEvent soundEvent = SoundEvent.of(soundEventId);
             ExternalAudioEntry entry = new ExternalAudioEntry(itemId, soundEventId, soundNameId, trackId, file, fileName, baseName, soundEvent);
             ENTRIES.add(entry);
             BY_SOUND_NAME.put(soundNameId, entry);

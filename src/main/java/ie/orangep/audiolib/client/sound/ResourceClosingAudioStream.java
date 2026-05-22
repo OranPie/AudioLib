@@ -22,8 +22,8 @@ public final class ResourceClosingAudioStream implements AudioStream {
     }
 
     @Override
-    public ByteBuffer getBuffer(int size) throws IOException {
-        return delegate.getBuffer(size);
+    public ByteBuffer read(int size) throws IOException {
+        return delegate.read(size);
     }
 
     @Override

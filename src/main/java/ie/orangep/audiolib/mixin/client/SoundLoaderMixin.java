@@ -24,6 +24,7 @@ import java.io.IOException;
 import java.io.InputStream;
 import java.nio.ByteBuffer;
 import java.nio.file.Files;
+import java.util.Optional;
 import java.util.concurrent.CompletionException;
 
 @Mixin(SoundLoader.class)
@@ -42,7 +43,7 @@ public abstract class SoundLoaderMixin {
         if (externalAudio != null) {
             try (InputStream input = Files.newInputStream(externalAudio.file());
                  AudioStream stream = DecodedAudioStream.createDecoded(input, AUDIOLIB_POSITIONAL_OPTIONS)) {
-                ByteBuffer buffer = stream.getBuffer(Integer.MAX_VALUE);
+                ByteBuffer buffer = stream.read(Integer.MAX_VALUE);
                 cir.setReturnValue(new StaticSound(buffer, stream.getFormat()));
                 return;
             } catch (IOException exception) {
@@ -50,12 +51,16 @@ public abstract class SoundLoaderMixin {
             }
         }
 
-        try (Resource resource = resourceManager.getResource(id);
-             InputStream input = resource.getInputStream();
+        Optional<Resource> optionalResource = resourceManager.getResource(id);
+        if (optionalResource.isEmpty()) {
+            throw new CompletionException(new IOException("Missing sound resource " + id));
+        }
+
+        try (InputStream input = optionalResource.get().getInputStream();
              AudioStream stream = DecodedAudioStream.create(input)) {
             ByteBuffer buffer = stream instanceof OggAudioStream
-                    ? ((OggAudioStream) stream).getBuffer()
-                    : stream.getBuffer(Integer.MAX_VALUE);
+                    ? ((OggAudioStream) stream).readAll()
+                    : stream.read(Integer.MAX_VALUE);
             cir.setReturnValue(new StaticSound(buffer, stream.getFormat()));
         } catch (IOException exception) {
             throw new CompletionException(exception);
@@ -79,12 +84,15 @@ public abstract class SoundLoaderMixin {
         }
 
         try {
-            Resource resource = resourceManager.getResource(id);
-            InputStream input = resource.getInputStream();
+            Optional<Resource> resource = resourceManager.getResource(id);
+            if (resource.isEmpty()) {
+                throw new IOException("Missing sound resource " + id);
+            }
+            InputStream input = resource.get().getInputStream();
             AudioStream stream = repeat
                     ? new RepeatingAudioStream(DecodedAudioStream::create, input)
                     : DecodedAudioStream.create(input);
-            cir.setReturnValue(new ResourceClosingAudioStream(stream, resource));
+            cir.setReturnValue(new ResourceClosingAudioStream(stream, input));
         } catch (IOException exception) {
             throw new CompletionException(exception);
         }
