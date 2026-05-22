@@ -12,6 +12,7 @@ import java.io.IOException;
 import java.io.InputStream;
 import java.util.Locale;
 import java.util.Objects;
+import java.util.Optional;
 
 public final class MinecraftAudioDecoder {
     private MinecraftAudioDecoder() {
@@ -26,8 +27,12 @@ public final class MinecraftAudioDecoder {
         Objects.requireNonNull(resourceId, "resourceId");
         Objects.requireNonNull(options, "options");
 
-        try (Resource resource = resourceManager.getResource(resourceId);
-             InputStream input = resource.getInputStream()) {
+        Optional<Resource> resource = resourceManager.getResource(resourceId);
+        if (resource.isEmpty()) {
+            throw new IOException("Missing audio resource " + resourceId);
+        }
+
+        try (InputStream input = resource.get().getInputStream()) {
             return AudioDecoder.decode(input, options);
         }
     }

@@ -62,7 +62,7 @@ public final class DecodedAudioStream implements AudioStream {
     }
 
     @Override
-    public ByteBuffer getBuffer(int size) {
+    public ByteBuffer read(int size) {
         int remaining = pcm.length - offset;
         if (remaining <= 0) {
             return BufferUtils.createByteBuffer(0);
@@ -77,7 +77,7 @@ public final class DecodedAudioStream implements AudioStream {
     }
 
     public ByteBuffer getBuffer() {
-        return getBuffer(pcm.length - offset);
+        return read(pcm.length - offset);
     }
 
     @Override
