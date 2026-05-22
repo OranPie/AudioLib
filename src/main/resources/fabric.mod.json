@@ -1,0 +1,30 @@
+{
+  "schemaVersion": 1,
+  "id": "audiolib",
+  "version": "${version}",
+  "name": "AudioLib",
+  "description": "A universal PCM audio decoder API for Fabric mods.",
+  "authors": [
+    "orangep"
+  ],
+  "contact": {},
+  "license": "MIT",
+  "icon": "assets/audiolib/icon.png",
+  "environment": "*",
+  "entrypoints": {
+    "client": [
+      "ie.orangep.audiolib.client.AudiolibClient"
+    ],
+    "main": [
+      "ie.orangep.audiolib.Audiolib"
+    ]
+  },
+  "mixins": [
+    "audiolib.mixins.json"
+  ],
+  "depends": {
+    "fabricloader": ">=${loader_version}",
+    "fabric-api": "*",
+    "minecraft": "${minecraft_version}"
+  }
+}

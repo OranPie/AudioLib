@@ -1,0 +1,18 @@
+{
+  "music_disc.universal": {
+    "sounds": [
+      {
+        "name": "audiolib:music/universal.wav",
+        "stream": true
+      }
+    ]
+  },
+  "external_audio_disc.placeholder": {
+    "sounds": [
+      {
+        "name": "audiolib:music/universal.wav",
+        "stream": true
+      }
+    ]
+  }
+}

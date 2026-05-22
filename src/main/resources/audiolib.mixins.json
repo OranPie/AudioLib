@@ -1,0 +1,22 @@
+{
+  "required": true,
+  "minVersion": "0.8",
+  "package": "ie.orangep.audiolib.mixin",
+  "compatibilityLevel": "JAVA_17",
+  "mixins": [
+    "JukeboxBlockMixin"
+  ],
+  "client": [
+    "client.SoundMixin",
+    "client.SoundLoaderMixin",
+    "client.SoundManagerMixin",
+    "client.SoundManagerSoundsAccessor",
+    "client.SoundManagerSoundListAccessor"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  },
+  "overwrites": {
+    "requireAnnotations": true
+  }
+}
