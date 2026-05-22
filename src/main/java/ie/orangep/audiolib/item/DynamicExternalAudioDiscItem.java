@@ -3,6 +3,7 @@ package ie.orangep.audiolib.item;
 import ie.orangep.audiolib.audio.ExternalAudioEntry;
 import ie.orangep.audiolib.audio.ExternalAudioLibrary;
 import ie.orangep.audiolib.network.AudioLibJukeboxNetworking;
+import ie.orangep.audiolib.util.ItemStackNbtCompat;
 import net.minecraft.block.BlockState;
 import net.minecraft.block.Blocks;
 import net.minecraft.block.JukeboxBlock;
@@ -32,7 +33,7 @@ public final class DynamicExternalAudioDiscItem extends MusicDiscItem {
 
     public static ItemStack createStack(ExternalAudioEntry entry) {
         ItemStack stack = new ItemStack(AudioLibItems.EXTERNAL_AUDIO_DISC);
-        NbtCompound nbt = stack.getOrCreateNbt();
+        NbtCompound nbt = ItemStackNbtCompat.getOrCreate(stack);
         nbt.putString(TRACK_ID_KEY, entry.trackId().toString());
         nbt.putString(FILE_NAME_KEY, entry.fileName());
         nbt.putString(DISPLAY_NAME_KEY, entry.displayName());
@@ -41,7 +42,7 @@ public final class DynamicExternalAudioDiscItem extends MusicDiscItem {
 
     public static ExternalAudioEntry resolve(ItemStack stack) {
         reloadExternalAudio();
-        NbtCompound nbt = stack.getNbt();
+        NbtCompound nbt = ItemStackNbtCompat.get(stack);
         if (nbt == null) {
             return null;
         }
@@ -93,7 +94,7 @@ public final class DynamicExternalAudioDiscItem extends MusicDiscItem {
 
     @Override
     public Text getName(ItemStack stack) {
-        NbtCompound nbt = stack.getNbt();
+        NbtCompound nbt = ItemStackNbtCompat.get(stack);
         if (nbt != null && nbt.contains(DISPLAY_NAME_KEY)) {
             return new LiteralText(nbt.getString(DISPLAY_NAME_KEY));
         }
