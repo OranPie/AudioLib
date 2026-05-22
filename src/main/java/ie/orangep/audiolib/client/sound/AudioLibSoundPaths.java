@@ -30,6 +30,6 @@ public final class AudioLibSoundPaths {
     }
 
     public static Identifier toSoundResource(Identifier id) {
-        return new Identifier(id.getNamespace(), "sounds/" + id.getPath());
+        return Identifier.of(id.getNamespace(), "sounds/" + id.getPath());
     }
 }

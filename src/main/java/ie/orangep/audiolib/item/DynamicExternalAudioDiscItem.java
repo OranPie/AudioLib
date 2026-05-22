@@ -6,12 +6,12 @@ import ie.orangep.audiolib.network.AudioLibJukeboxNetworking;
 import ie.orangep.audiolib.util.ItemStackNbtCompat;
 import net.minecraft.block.entity.BlockEntity;
 import net.minecraft.block.entity.JukeboxBlockEntity;
+import net.minecraft.item.Item;
 import net.minecraft.block.BlockState;
 import net.minecraft.block.Blocks;
 import net.minecraft.block.JukeboxBlock;
 import net.minecraft.item.ItemStack;
 import net.minecraft.item.ItemUsageContext;
-import net.minecraft.item.MusicDiscItem;
 import net.minecraft.nbt.NbtCompound;
 import net.minecraft.server.world.ServerWorld;
 import net.minecraft.sound.SoundEvent;
@@ -23,13 +23,13 @@ import net.minecraft.util.Identifier;
 
 import java.io.IOException;
 
-public final class DynamicExternalAudioDiscItem extends MusicDiscItem {
+public final class DynamicExternalAudioDiscItem extends Item {
     private static final String TRACK_ID_KEY = "AudioLibTrackId";
     private static final String FILE_NAME_KEY = "AudioLibFileName";
     private static final String DISPLAY_NAME_KEY = "AudioLibDisplayName";
 
     public DynamicExternalAudioDiscItem(int comparatorOutput, SoundEvent fallbackSound, Settings settings) {
-        super(comparatorOutput, fallbackSound, settings, 20);
+        super(settings);
     }
 
     public static ItemStack createStack(ExternalAudioEntry entry) {
@@ -51,7 +51,7 @@ public final class DynamicExternalAudioDiscItem extends MusicDiscItem {
 
         if (nbt.contains(TRACK_ID_KEY)) {
             try {
-                ExternalAudioEntry entry = ExternalAudioLibrary.byTrackId(new Identifier(nbt.getString(TRACK_ID_KEY)));
+                ExternalAudioEntry entry = ExternalAudioLibrary.byTrackId(Identifier.of(nbt.getString(TRACK_ID_KEY)));
                 if (entry != null) {
                     return entry;
                 }
@@ -92,7 +92,6 @@ public final class DynamicExternalAudioDiscItem extends MusicDiscItem {
         return ActionResult.success(context.getWorld().isClient());
     }
 
-    @Override
     public MutableText getDescription() {
         return Text.literal("AudioLib - External Audio");
     }
