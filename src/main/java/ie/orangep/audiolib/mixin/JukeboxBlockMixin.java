@@ -28,7 +28,7 @@ public abstract class JukeboxBlockMixin {
             return;
         }
 
-        ItemStack record = ((JukeboxBlockEntity) blockEntity).getRecord();
+        ItemStack record = ((JukeboxBlockEntity) blockEntity).getStack(0);
         if (!record.isEmpty()
                 && (record.getItem() instanceof ExternalAudioDiscItem
                 || record.getItem() instanceof DynamicExternalAudioDiscItem)) {

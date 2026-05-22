@@ -7,7 +7,7 @@ import ie.orangep.audiolib.mixin.client.SoundManagerSoundsAccessor;
 import ie.orangep.audiolib.network.AudioLibJukeboxNetworking;
 import net.fabricmc.fabric.api.client.networking.v1.ClientPlayNetworking;
 import net.minecraft.client.MinecraftClient;
-import net.minecraft.text.LiteralText;
+import net.minecraft.text.Text;
 import net.minecraft.util.Identifier;
 import net.minecraft.util.math.BlockPos;
 
@@ -39,7 +39,7 @@ public final class AudioLibJukeboxClient {
         }
         if (entry != null && client.worldRenderer != null) {
             ExternalAudioSoundRegistrar.add(((SoundManagerSoundsAccessor) client.getSoundManager()).audiolib$getSounds(), entry);
-            client.inGameHud.setRecordPlayingOverlay(new LiteralText(displayName));
+            client.inGameHud.setRecordPlayingOverlay(Text.literal(displayName));
             client.worldRenderer.playSong(entry.soundEvent(), pos);
         }
     }
