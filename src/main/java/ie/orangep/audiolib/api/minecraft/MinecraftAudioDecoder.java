@@ -53,7 +53,7 @@ public final class MinecraftAudioDecoder {
         if (normalizedExtension.isEmpty()) {
             throw new IllegalArgumentException("extension must not be empty");
         }
-        return new Identifier(
+        return Identifier.of(
                 soundId.getNamespace(),
                 "sounds/" + soundId.getPath() + "." + normalizedExtension.toLowerCase(Locale.ROOT)
         );

@@ -7,9 +7,9 @@ import net.minecraft.block.Blocks;
 import net.minecraft.block.JukeboxBlock;
 import net.minecraft.block.entity.BlockEntity;
 import net.minecraft.block.entity.JukeboxBlockEntity;
+import net.minecraft.item.Item;
 import net.minecraft.item.ItemUsageContext;
 import net.minecraft.item.ItemStack;
-import net.minecraft.item.MusicDiscItem;
 import net.minecraft.server.world.ServerWorld;
 import net.minecraft.sound.SoundEvent;
 import net.minecraft.stat.Stats;
@@ -17,11 +17,11 @@ import net.minecraft.text.MutableText;
 import net.minecraft.text.Text;
 import net.minecraft.util.ActionResult;
 
-public final class ExternalAudioDiscItem extends MusicDiscItem {
+public final class ExternalAudioDiscItem extends Item {
     private final ExternalAudioEntry entry;
 
     public ExternalAudioDiscItem(int comparatorOutput, SoundEvent sound, Settings settings, ExternalAudioEntry entry) {
-        super(comparatorOutput, sound, settings, 20);
+        super(settings);
         this.entry = entry;
     }
 
@@ -47,7 +47,6 @@ public final class ExternalAudioDiscItem extends MusicDiscItem {
         return ActionResult.success(context.getWorld().isClient());
     }
 
-    @Override
     public MutableText getDescription() {
         return Text.literal(entry.displayName());
     }

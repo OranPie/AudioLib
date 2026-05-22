@@ -7,13 +7,20 @@ import ie.orangep.audiolib.mixin.client.SoundManagerSoundsAccessor;
 import ie.orangep.audiolib.network.AudioLibJukeboxNetworking;
 import net.fabricmc.fabric.api.client.networking.v1.ClientPlayNetworking;
 import net.minecraft.client.MinecraftClient;
+import net.minecraft.client.sound.PositionedSoundInstance;
 import net.minecraft.text.Text;
 import net.minecraft.util.Identifier;
 import net.minecraft.util.math.BlockPos;
+import net.minecraft.util.math.Vec3d;
+
+import java.util.HashMap;
+import java.util.Map;
 
 import java.io.IOException;
 
 public final class AudioLibJukeboxClient {
+    private static final Map<BlockPos, PositionedSoundInstance> PLAYING = new HashMap<>();
+
     private AudioLibJukeboxClient() {
     }
 
@@ -40,13 +47,17 @@ public final class AudioLibJukeboxClient {
         if (entry != null && client.worldRenderer != null) {
             ExternalAudioSoundRegistrar.add(((SoundManagerSoundsAccessor) client.getSoundManager()).audiolib$getSounds(), entry);
             client.inGameHud.setRecordPlayingOverlay(Text.literal(displayName));
-            client.worldRenderer.playSong(entry.soundEvent(), pos);
+            stop(client, pos);
+            PositionedSoundInstance sound = PositionedSoundInstance.record(entry.soundEvent(), Vec3d.of(pos));
+            PLAYING.put(pos.toImmutable(), sound);
+            client.getSoundManager().play(sound);
         }
     }
 
     private static void stop(MinecraftClient client, BlockPos pos) {
-        if (client.worldRenderer != null) {
-            client.worldRenderer.playSong(null, pos);
+        PositionedSoundInstance sound = PLAYING.remove(pos);
+        if (sound != null) {
+            client.getSoundManager().stop(sound);
         }
     }
 

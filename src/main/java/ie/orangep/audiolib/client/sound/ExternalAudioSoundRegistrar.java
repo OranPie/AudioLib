@@ -15,7 +15,7 @@ public final class ExternalAudioSoundRegistrar {
     public static void add(Map<Identifier, WeightedSoundSet> sounds, ExternalAudioEntry entry) {
         WeightedSoundSet set = new WeightedSoundSet(entry.soundEventId(), null);
         set.add(new Sound(
-                entry.soundNameId().toString(),
+                entry.soundNameId(),
                 ConstantFloatProvider.create(1.0F),
                 ConstantFloatProvider.create(1.0F),
                 1,

@@ -17,8 +17,8 @@ import java.util.LinkedHashSet;
 import java.util.Set;
 
 public final class AudioLibJukeboxNetworking {
-    public static final Identifier PLAY_PACKET = new Identifier("audiolib", "jukebox_play");
-    public static final Identifier STOP_PACKET = new Identifier("audiolib", "jukebox_stop");
+    public static final Identifier PLAY_PACKET = Identifier.of("audiolib", "jukebox_play");
+    public static final Identifier STOP_PACKET = Identifier.of("audiolib", "jukebox_stop");
     public static final CustomPayload.Id<PlayPayload> PLAY_PAYLOAD = new CustomPayload.Id<>(PLAY_PACKET);
     public static final CustomPayload.Id<StopPayload> STOP_PAYLOAD = new CustomPayload.Id<>(STOP_PACKET);
     public static final PacketCodec<RegistryByteBuf, PlayPayload> PLAY_CODEC = PacketCodec.of(

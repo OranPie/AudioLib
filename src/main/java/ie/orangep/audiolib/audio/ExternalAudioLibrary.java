@@ -97,7 +97,7 @@ public final class ExternalAudioLibrary {
         if (!path.startsWith("sounds/")) {
             return null;
         }
-        return bySoundName(new Identifier(id.getNamespace(), path.substring("sounds/".length())));
+        return bySoundName(Identifier.of(id.getNamespace(), path.substring("sounds/".length())));
     }
 
     private static void scanDirectory(Path directory) throws IOException {
@@ -122,10 +122,10 @@ public final class ExternalAudioLibrary {
                 slug = "track";
             }
 
-            Identifier itemId = new Identifier(NAMESPACE, "music_disc_" + index + "_" + slug);
-            Identifier soundEventId = new Identifier(NAMESPACE, "audio." + index + "." + slug);
-            Identifier soundNameId = new Identifier(NAMESPACE, index + "/" + slug + "." + extension(file));
-            Identifier trackId = new Identifier(NAMESPACE, sanitize(fileName) + "_" + shortHash(fileName));
+            Identifier itemId = Identifier.of(NAMESPACE, "music_disc_" + index + "_" + slug);
+            Identifier soundEventId = Identifier.of(NAMESPACE, "audio." + index + "." + slug);
+            Identifier soundNameId = Identifier.of(NAMESPACE, index + "/" + slug + "." + extension(file));
+            Identifier trackId = Identifier.of(NAMESPACE, sanitize(fileName) + "_" + shortHash(fileName));
             SoundEvent soundEvent = SoundEvent.of(soundEventId);
             ExternalAudioEntry entry = new ExternalAudioEntry(itemId, soundEventId, soundNameId, trackId, file, fileName, baseName, soundEvent);
             ENTRIES.add(entry);
